@@ -1,6 +1,7 @@
 /* The windows: month, week, agenda and tasks; and the dialogs.
  * Copyright (c) 2026 Francis C Bullen. SPDX-License-Identifier: MIT (see LICENSE) */
 #include "FCAL.H"
+#include <contact.h>
 
 long today;
 int new_time = 540;                             /* what a new event begins with: 9:00, or the hour that was clicked */
@@ -655,6 +656,40 @@ static void two_lines(const char *s, CONTROL *a, CONTROL *b)
         }
     }
     ctl_set_text(b, q ? q : "");
+}
+
+/* where somebody from FContact lives; the name goes to What if that is empty */
+void on_event_address(FORM *f, CONTROL *c)
+{
+    char *t = contact_address(), *s, b[42];
+    int n = 0;
+    (void)f;
+    (void)c;
+    if (!t)
+    {
+        return;
+    }
+    s = t + strcspn(t, "\n");
+    if (!*ctl_text(&event_what))
+    {
+        sprintf(b, "%.*s", s - t > 40 ? 40 : (int)(s - t), t);
+        ctl_set_text(&event_what, b);
+    }
+    for (s += *s == '\n'; *s && n < 39; s++)
+    {
+        if (*s == '\n' && n < 38)
+        {
+            b[n++] = ',';
+            b[n++] = ' ';
+        }
+        else if (*s != '\n')
+        {
+            b[n++] = *s;
+        }
+    }
+    b[n] = 0;
+    ctl_set_text(&event_where, b);
+    free(t);
 }
 
 int event_edit(EVENT *old, long day)

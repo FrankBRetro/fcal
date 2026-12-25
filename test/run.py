@@ -151,9 +151,14 @@ class Tests(App):
         self.run_('key ^G\ntype 29.12.2026\nkey Return\nexpect 09:30-10:00 Team meeting\nkey ^K\nexpect Week 53\n' + 'click 200 330\n'.replace('click 200 330\n', '') + 'key ^L\nclicktext Team meeting\nkey ^D\nexpect comes again\nshot a.ppm\nclicktext This\nabsent comes again\nkey ^D\nclicktext No\nkey ^Q\n')
         self.assertRegex(self.get('FCAL.ICS'), r'EXDATE:202\d+T093000\n')
 
+    def test_address(self):                     # from FContact, or what stands for it
+        self.put('PEER.TXT', 'FIND ann\t0\t2 Ann Smith|5 Joanna Bell\nADDRESS 5\t0\tJoanna Bell|1 Low Road|Leith\n')
+        self.run_('key ^N\nclicktext Address\ntype ann\nkey Return\nkey Down\nkey Return\nexpect Joanna Bell\nexpect 1 Low Road, Leith\nkey Return\nkey ^Q\n', EMU_REXX=1, EMU_PEER='FCONTACT')
+        self.assertIn('LOCATION:1 Low Road', self.get('FCAL.ICS'))
+
     def test_tasks(self):
         self.put('FCAL.ICS', SAMPLE)
-        self.run_('key ^Y\nclicktext Back up\nclicktext Done\nabsent Back up\nclicktext Show done\nexpect Back up\nkey ^T\ntype Buy milk\nkey Tab\ntype 24.12.2026\nkey Return\nexpect 2026-12-24\nshot a.ppm\nkey ^Q\n')
+        self.run_('key ^Y\nclicktext Back up\nclick 201 157\nabsent Back up\nclick 301 157\nexpect Back up\nkey ^T\ntype Buy milk\nkey Tab\ntype 24.12.2026\nkey Return\nexpect 2026-12-24\nshot a.ppm\nkey ^Q\n')
         t = self.get('FCAL.ICS')
         self.assertIn('STATUS:COMPLETED', t)
         self.assertIn('SUMMARY:Buy milk\nDUE;VALUE=DATE:20261224\n', t)

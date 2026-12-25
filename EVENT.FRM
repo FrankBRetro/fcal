@@ -3,7 +3,8 @@ form event "Event" dialog 408 304 modal
 label l1 16 12 56 16 "What:"
 edit what 80 12 312 16 "" max=59
 label l2 16 36 56 16 "Where:"
-edit where 80 36 312 16 "" max=39
+edit where 80 36 216 16 "" max=39
+button address 304 36 88 16 "Address" click=on_event_address
 label l3 16 62 56 16 "Day:"
 date day 80 60 136 20 ""
 check all 232 62 96 16 "All day" click=on_event_all

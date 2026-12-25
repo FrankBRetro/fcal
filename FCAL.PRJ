@@ -53,3 +53,5 @@ menu "Window"
  item "Next\t^W" click=win_menu_next
  item "Tile" click=win_menu_tile
  item "Cascade" click=win_menu_cascade
+ line
+ item "Theme..." click=theme_choose

@@ -19,6 +19,8 @@ doubled. *Export* writes `.ICS`, or `.CSV` for spreadsheets; *Send to FSheet* op
 
 *Copy* puts an event into the clipboard as `SCRAP.ICS` and as a text. *Paste* takes both: a text becomes a new event on the chosen day.
 
+The button *Address...* in an event asks FContact for somebody's address, through STREX. *Theme...* chooses the colours and the look of the buttons, for all programs that were made with SpIDE.
+
 ## Scripts
 
 STREX scripts reach FCal at `FCAL.1`. A day is `2026-12-24`, `24.12.2026` or `TODAY`; a time `14:30`.
