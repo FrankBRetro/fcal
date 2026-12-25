@@ -1,0 +1,55 @@
+; FCal is a SpIDE project
+project "FCal"
+version "1.0"
+type c
+forms 1
+kind form
+multitask 1
+init cal_start
+file "MONTH.FRM"
+file "WEEK.FRM"
+file "AGENDA.FRM"
+file "TASKS.FRM"
+file "EVENT.FRM"
+file "TASK.FRM"
+file "REMIND.FRM"
+file "ABOUT.FRM"
+file "MAIN.C"
+file "EVENTS.C"
+file "ICS.C"
+file "VIEWS.C"
+file "PORT.C"
+menu "File"
+ item "Open...\t^O" click=m_open
+ item "Save\t^S" click=m_save
+ line
+ item "Import..." click=m_import
+ item "Export..." click=m_export
+ item "Send to FSheet" click=m_sheet
+ line
+ item "Close\t^U" click=m_close
+ item "Quit\t^Q" click=m_quit
+menu "Edit"
+ item "New event...\t^N" click=m_new
+ item "New task...\t^T" click=m_new_task
+ item "Change...\t^E" click=m_change
+ item "Delete\t^D" click=m_delete
+ line
+ item "Copy\t^C" click=m_copy
+ item "Paste\t^V" click=m_paste
+ line
+ item "Find...\t^F" click=m_find
+menu "Show"
+ item "Today\t^J" click=m_today
+ item "Go to...\t^G" click=m_goto
+ item "Month before\t^B" click=m_before
+ item "Month after\t^A" click=m_after
+ line
+ item "Month" click=m_month
+ item "Week\t^K" click=m_week
+ item "Agenda\t^L" click=m_agenda
+ item "Tasks\t^Y" click=m_tasks
+menu "Window"
+ item "Next\t^W" click=win_menu_next
+ item "Tile" click=win_menu_tile
+ item "Cascade" click=win_menu_cascade
