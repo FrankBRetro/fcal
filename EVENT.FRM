@@ -6,14 +6,14 @@ label l2 16 36 56 16 "Where:"
 edit where 80 36 216 16 "" max=39
 button address 304 36 88 16 "Address" click=on_event_address
 label l3 16 62 56 16 "Day:"
-date day 80 60 136 20 ""
-check all 232 62 96 16 "All day" click=on_event_all
-spin days 328 62 64 16 "1 99 1"
+date day 80 60 128 20 ""
+check all 216 62 80 16 "All day" click=on_event_all
+spin days 304 62 64 16 "1 99 1"
 label l4 16 90 56 16 "From:"
 edit from 80 90 48 16 "" max=5
 label l5 144 90 24 16 "to"
 edit to 168 90 48 16 "" max=5
-label l6 328 84 64 16 "days"
+label l6 371 62 32 16 "days"
 label l7 16 118 56 16 "Again:"
 combo again 80 118 136 16 "Never\nEvery day\nEvery week\nEvery month\nEvery year" click=on_event_again change=on_event_again
 label l8 232 118 88 16 "each"

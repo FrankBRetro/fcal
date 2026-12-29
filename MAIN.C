@@ -567,9 +567,9 @@ void cal_start(void)
         wind_rect(0, WF_WORKXYWH, &r);
         form_place(&frm_month, r.x, r.y, r.w > 700 ? 700 : r.w, r.h > 500 ? 500 : r.h);
     }
+    show_day(today);                            /* before there is a window: it is drawn once only */
     form_show(&frm_month);
     name_file(p);
-    show_day(today);
     if (setting_number("week", 0))
     {
         open_view(&frm_week);

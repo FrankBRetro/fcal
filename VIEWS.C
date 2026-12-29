@@ -42,12 +42,15 @@ static void line_again(void)
     ctl_set_text(&month_line, b);
 }
 
+static long month_noted = -1;                   /* the month whose entries the days have */
+
 static void month_again(void)
 {
     EVENT *list[12];
     char b[80];
     long d, first = calendar_shown(&month_days) - 6;
     int i, n;
+    month_noted = calendar_shown(&month_days);
     calendar_clear(&month_days, DATE_NONE);
     for (d = first; d < first + 48 && nevents; d++)
     {
@@ -70,15 +73,16 @@ static void month_again(void)
 
 void on_day(FORM *f, CONTROL *c)
 {
-    static long shown = -1;
     (void)f;
     today = ctl_value(c);
-    if (shown != calendar_shown(c))
+    if (month_noted != calendar_shown(c))
     {
-        shown = calendar_shown(c);
         month_again();
     }
-    line_again();
+    else
+    {
+        line_again();
+    }
     if (frm_week.win)
     {
         show_all();
